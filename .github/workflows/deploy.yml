@@ -38,6 +38,9 @@ jobs:
           fi
           cp -R "$(dirname "$INDEX")"/. _site/
 
+      - name: Add salary calculator
+        run: cp -R salary _site/salary
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

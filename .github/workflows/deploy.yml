@@ -31,7 +31,7 @@ jobs:
         run: |
           mkdir -p /tmp/trainer _site
           unzip -q B737-Trainer-WebApp.zip -d /tmp/trainer
-          INDEX=$(find /tmp/trainer -name index.html -print -quit)
+          INDEX=$(find /tmp/trainer -name index.html | awk -F/ '{print NF" "$0}' | sort -n | head -1 | cut -d" " -f2-)
           if [ -z "$INDEX" ]; then
             echo "index.html not found"
             exit 1
